@@ -398,7 +398,7 @@ header {
 
 .contacto-info {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
     max-width: 1100px;
     margin: 35px auto 0;
@@ -621,6 +621,39 @@ footer {
     font-weight: bold;
     text-decoration: none;
     transition: background var(--transition), transform var(--transition);
+}
+
+/* CONTENIDO DINÁMICO */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 30px 15px;
+    color: var(--color-muted);
+    text-align: center;
+}
+
+.model-specs {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.plano-card .plano-extra {
+    margin-top: 12px;
+}
+
+.noscript {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 16px 20px;
+    border: 1px solid #e0c36a;
+    border-radius: var(--radius-md);
+    background: #fff6d8;
+    color: #5c4400;
+    text-align: center;
+}
+
+.noscript a {
+    color: inherit;
 }
 
 /* INTERACCIÓN (solo dispositivos con hover) */

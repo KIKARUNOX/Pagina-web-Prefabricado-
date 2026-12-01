@@ -1,31 +1,37 @@
 # AGENTS.md
 
-Static one-page marketing site for **Prefabricado Samuel** (prefab houses, Costa Rica). Plain HTML/CSS plus a small progressive-enhancement menu script — no package manager, build step, tests, or lint config. Content is in Spanish.
+Static one-page marketing site for **Prefabricado Samuel** (prefab houses, Costa Rica). HTML/CSS frontend with content and images in Supabase. No package manager, build step, tests, or lint config. Content is in Spanish.
 
 ## Layout
 
-- `index.html` — the entire site. Section IDs: `#hero`, `#promociones`, `#planos`, `#cajones`, `#trabajos`, `#contacto` (plus unanchored `.destacados` and `.catalogo`).
-- `style.css` — all styles. Images/video/logo sit in the repo root next to the HTML.
-- `menu.js` — only mobile menu logic; toggles `.is-open` and updates `aria-expanded`. Desktop nav never depends on it.
-- `.github/workflows/static.yml` — deploys the repo root to GitHub Pages on push to `main` (or manual dispatch).
+- `index.html` — shell only. Sections expose containers/IDs (`#destacados-grid`, `#catalogo-grid`, `#cajones-grid`, `#trabajos-grid`, `#contacto-info`, hero/promo/about IDs); `js/render.js` fills them.
+- `js/config.js` — public Supabase URL + anon key. Empty by default; the site then renders the local fallback.
+- `js/supabase.js` — lazily imports `supabase-js` from jsDelivr only when configured, so the fallback still works if the CDN fails.
+- `js/api.js` — queries `site_settings`, `models` + `model_images`, `projects`, `promotions`.
+- `js/render.js` / `js/main.js` — DOM rendering; fallback first, then Supabase.
+- `data/fallback.json` — local copy of current content; first paint and outage fallback.
+- `supabase/migrations/*.sql` — schema, RLS, Storage bucket; `supabase/seed.sql` — current content with local image paths.
+- `docs/SUPABASE.md` — setup, content management, Storage, RLS, deploy.
+- `menu.js` — mobile menu only. `style.css` — all styles. `.github/workflows/static.yml` — not the current deploy path (see Verify).
 
 ## Editing
 
-- No templating/CMS: every model, price and WhatsApp link is hardcoded. The three main models and prices appear **twice** (cards in `.destacados` and again in `.catalogo`), each with its own `wa.me/50662694744?text=...` link — update both copies.
-- Phone `6269-4744` / `+50662694744`, `prefabricadossamuel@gmail.com`, and the `wa.me` URLs are repeated throughout; a contact change touches many links.
-- Nav links are in-page anchors. Keep section IDs in sync when renaming; `#promociones` exists but has no nav entry.
-- Styles are grouped by section and use tokens in `:root` (`--color-*`, `--header-height`). Media queries live at the end; `--header-height` feeds `scroll-margin-top`, so update it if the mobile header height changes. Keep the `html.js .nav-links` rules paired with `menu.js`.
-- Content is UTF-8; keep accents, `₡`, and asset filenames intact.
-
-## Asset filename gotchas
-
-- Names contain spaces, accents, and a **trailing space before the extension**: `cajon 6x7.50 .jpg`, `diseño.jpg`, `Casa 6x7.50 con baño en la cocina.jpg`. `index.html` matches these exactly; renaming an asset requires editing the HTML too.
-- `casa 42 mts.jpg` and `casa de 42 mts.jpg` are distinct files used in different sections — do not consolidate.
-- Many root files are unused (`log central.png`, `encabezado.jpg`, `logos--whatsapp-icon.png`). Grep `index.html`/`style.css` before deleting any asset.
-- All page images are local: `portada.jpeg` is the presentation image and `imagen de camion 1.jpg` is the video poster. Only the WhatsApp and phone/email links go off-site.
+- Content lives in Supabase tables, not HTML. Keep `data/fallback.json` in sync; it is what users see if Supabase is unconfigured, paused, or down.
+- `models`: `category` is `casa`/`cajon`; `is_featured` feeds destacados; `is_published` hides; `sort_order` controls order. `price_label` is the exact display text (`₡600.000`, `Consulte el precio`); `price_crc` is the numeric value.
+- `model_images`: exactly one `is_cover` per model (partial unique index). Uploaded files use `provider='supabase'` + `storage_path`; repo-local images use `provider='external'`.
+- `site_settings` is a single row (`id=true`): brand, phone, WhatsApp, email, hero, about, contact and footer texts.
+- WhatsApp links are built from `site_settings.whatsapp`; `models.whatsapp_message` overrides the generated message.
+- `js/config.js` anon key is public. **Never** add `service_role` to the frontend; RLS enforces writes. Admin users need `profiles.role='admin'`.
+- Keep section/grid IDs in sync with `js/render.js`. Empty results render `.empty-state`.
+- Styles use `:root` tokens; menu breakpoint is 1023px; layout breakpoints are 768px/450px. `--header-height` feeds `scroll-margin-top`.
+- Asset filename gotchas still apply to fallback/seed images: spaces, accents, and a trailing space before the extension (`cajon 6x7.50 .jpg`, `diseño.jpg`, `Casa 6x7.50 con baño en la cocina.jpg`). `casa 42 mts.jpg` and `casa de 42 mts.jpg` are distinct files.
+- Unused root images: `log central.png`, `encabezado.jpg`, `logos--whatsapp-icon.png`.
 
 ## Verify
 
-- No lint/test/typecheck. Preview with `python -m http.server 8000` (or open `index.html`) and check the `1023px` (menu), `768px` and `450px` (layout) breakpoints.
-- Mobile nav: confirm the button toggles the panel, links close it, Escape closes it and returns focus, and the desktop nav still renders when JavaScript is unavailable.
-- Deploy is just a push to `main`; the workflow uploads the whole repo root with no build step, so every committed file is published. Pages setup relies on `secrets.PAGES_TOKEN` (`enablement: true`) — if the deploy fails at "Setup Pages", check that secret first.
+- No build/lint/tests. Serve over HTTP (ES modules + `fetch`): `python -m http.server 8000`.
+- With `js/config.js` empty, expect the fallback: 3 destacados, 4 catalog casas, 1 cajón, 5 projects, 3 contact cards, promo visible, no broken images.
+- With Supabase configured, remote content must replace the fallback. Verify RLS with the anon key: published rows only, no writes.
+- Mobile nav: button toggles, links/Escape close, no horizontal overflow at 320/390/768/1024px.
+- Deploy is a push to `main`; Pages is **legacy branch `main` / root**. The `.github/workflows/static.yml` workflow fails at “Setup Pages” and is not the deploy path; do not switch Pages to “GitHub Actions” without fixing `PAGES_TOKEN`.
+- Supabase Free pauses after one week of inactivity; the fallback keeps the page usable, but content updates stop until the project is restored.
