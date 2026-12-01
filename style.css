@@ -51,6 +51,10 @@ img {
     max-width: 100%;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 section {
     scroll-margin-top: calc(var(--header-height) + 16px);
 }

@@ -21,8 +21,9 @@ Esto permite editar modelos, precios, promociones, trabajos y contacto sin tocar
 En **SQL Editor**, ejecuta en este orden:
 
 1. `supabase/migrations/20261201000000_schema.sql`
-2. `supabase/migrations/20261201000001_rls.sql`
-3. `supabase/seed.sql`
+2. `supabase/migrations/20261201000002_admin_columns.sql`
+3. `supabase/migrations/20261201000001_rls.sql`
+4. `supabase/seed.sql`
 
 Con Supabase CLI también puedes usar `supabase db push` para las migraciones. El seed no se ejecuta automáticamente en un proyecto remoto: pégalo en el SQL Editor.
 
@@ -66,7 +67,27 @@ La `anon key` es pública por diseño. La seguridad real está en RLS. **Nunca**
 
 ## 5. Gestionar contenido
 
-Con el Table Editor de Supabase puedes administrar todo el sitio:
+Puedes usar el panel propio en `/admin/` o el Table Editor de Supabase.
+
+### Panel `/admin`
+
+1. Configura `js/config.js` (paso 4).
+2. Entra a `https://tu-sitio/admin/`.
+3. Inicia sesión con el usuario al que le asignaste `role = 'admin'`.
+4. Desde ahí puedes:
+   - Crear, editar, publicar y eliminar modelos.
+   - Subir imágenes a Storage, marcar portada y ordenarlas.
+   - Gestionar trabajos realizados.
+   - Crear promociones con fechas de inicio/fin.
+   - Editar teléfono, WhatsApp, correo, hero, textos y footer.
+
+El panel sube imágenes al bucket `site-images` y guarda la URL y el `storage_path` en la base. Límite del panel: 5 MB por imagen.
+
+Si `js/config.js` está vacío, el panel muestra un aviso y no permite iniciar sesión.
+
+El panel se validó con un mock de Auth/REST; después de ejecutar las migraciones conviene probar el CRUD y la subida real de imágenes contra tu proyecto.
+
+### Table Editor
 
 | Tabla | Uso |
 |---|---|
@@ -92,7 +113,7 @@ La migración de RLS crea el bucket público `site-images`:
 - Lectura pública.
 - Subida, actualización y borrado solo para administradores.
 
-Flujo manual desde el dashboard:
+El panel `/admin` hace este flujo automáticamente. Si prefieres hacerlo a mano:
 
 1. **Storage > site-images > Upload file**.
 2. Copia la **public URL**.
@@ -125,6 +146,7 @@ Recomendaciones:
 - No subas el video a Storage si no hace falta; el plan Free tiene 1 GB.
 - `provider = 'external'` se usa para las imágenes locales del repositorio.
 - `storage_path` permite borrar el archivo de Storage si eliminas la fila.
+- `projects`, `promotions` y `site_settings.about_image_storage_path` guardan la ruta del archivo para reemplazarlo o borrarlo desde el panel.
 
 ## 7. Seguridad y RLS
 
@@ -182,6 +204,7 @@ El sitio se publica en GitHub Pages con la configuración actual: **Deploy from 
 
 ## 12. Siguientes pasos opcionales
 
-- Panel `/admin` propio con login, CRUD y subida de imágenes.
 - Generación estática (Astro o script) para mejorar SEO y vistas previas de WhatsApp.
 - Optimización automática de imágenes y `srcset`.
+- Pruebas end-to-end del panel contra un proyecto Supabase real.
+- Dominio personalizado para el sitio.
