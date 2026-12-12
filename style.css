@@ -757,6 +757,106 @@ footer {
     background: var(--dorado);
 }
 
+/* CAJONES DE CASA SIN DIVISIONES */
+
+.cajones {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 25px;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.cajones h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--azul);
+}
+
+.cajones > p {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.cajones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
+    justify-content: center;
+    align-items: start;
+    gap: 30px;
+}
+
+.cajon-card {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding-bottom: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 10px;
+}
+
+.cajon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
+}
+
+.cajon-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.cajon-card h3 {
+    color: var(--azul);
+    font-size: 22px;
+    margin: 18px 10px 8px;
+}
+
+.cajon-card p {
+    color: #666;
+    padding: 0 15px;
+    margin-bottom: 15px;
+}
+
+.cajon-card .precio {
+    color: var(--dorado-oscuro);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cajon-card a {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.cajon-card a:hover {
+    background: var(--dorado);
+}
+
+/* CAJONES EN CELULARES */
+
+@media (max-width: 450px) {
+
+    .cajones h2 {
+        font-size: 25px;
+    }
+
+    .cajon-card img {
+        height: 220px;
+    }
+
+}
+
+
 /* CAJONES EN CELULARES */
 @media (max-width: 450px) {
     .cajones h2 {
@@ -778,55 +878,28 @@ footer {
 .ubicacion h2 {
     color: #263746;
     margin-bottom: 15px;
-    font-size: 32px;
 }
 
 .ubicacion p {
-    color: #444;
     margin-bottom: 25px;
-    line-height: 1.6;
 }
 
 .mapa {
-    width: 100%;
     max-width: 1000px;
     margin: 0 auto 25px;
-    border-radius: 15px;
+    border-radius: 12px;
     overflow: hidden;
-}
-
-.mapa iframe {
-    display: block;
-    width: 100%;
-    height: 350px;
-    border: none;
 }
 
 .boton-ubicacion {
     display: inline-block;
     background: #263746;
     color: white;
-    padding: 14px 28px;
-    border-radius: 8px;
+    padding: 12px 25px;
+    border-radius: 6px;
     text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
 }
 
 .boton-ubicacion:hover {
     background: #40566a;
-}
-
-@media (max-width: 600px) {
-    .ubicacion {
-        padding: 35px 15px;
-    }
-
-    .mapa iframe {
-        height: 280px;
-    }
-
-    .ubicacion h2 {
-        font-size: 27px;
-    }
 }
