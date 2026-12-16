@@ -27,6 +27,7 @@
     --transition: 0.3s ease;
 }
 
+
 /* CONFIGURACIÓN GENERAL */
 
 * {
@@ -64,6 +65,17 @@ section {
     outline-offset: 3px;
 }
 
+/* COLORES PRINCIPALES */
+:root {
+    --azul: #263746;
+    --azul-oscuro: #17232d;
+    --dorado: #D99A32;
+    --dorado-oscuro: #b77a20;
+    --blanco: #ffffff;
+    --gris: #f5f5f5;
+    --gris-seccion: #e9edf0;
+}
+
 /* ENCABEZADO */
 
 header {
@@ -91,7 +103,7 @@ header {
     color: var(--color-navy);
     font-size: 20px;
     font-weight: bold;
-    text-decoration: none;
+    color: var(--azul);
 }
 
 .logo-image {
@@ -107,76 +119,29 @@ header {
 }
 
 .nav-links a {
-    display: inline-block;
-    padding: 8px 0;
-    color: var(--color-navy);
+    text-decoration: none;
+    color: var(--azul);
     font-weight: bold;
     text-decoration: none;
     transition: color var(--transition);
 }
 
-/* Botón del menú móvil (oculto en escritorio) */
-
-.menu-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--color-navy);
-    cursor: pointer;
-}
-
-.menu-icon,
-.menu-icon::before,
-.menu-icon::after {
-    display: block;
-    width: 22px;
-    height: 2px;
-    border-radius: 1px;
-    background: currentColor;
-    transition: transform var(--transition), opacity 0.2s ease;
-}
-
-.menu-icon {
-    position: relative;
-}
-
-.menu-icon::before,
-.menu-icon::after {
-    position: absolute;
-    left: 0;
-    content: "";
-}
-
-.menu-icon::before {
-    top: -7px;
-}
-
-.menu-icon::after {
-    top: 7px;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon {
-    background: transparent;
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon::before {
-    transform: translateY(7px) rotate(45deg);
-}
-
-.menu-toggle[aria-expanded="true"] .menu-icon::after {
-    transform: translateY(-7px) rotate(-45deg);
+.nav-links a:hover {
+    color: var(--dorado);
 }
 
 /* INICIO */
 
 .hero {
-    position: relative;
+    min-height: 450px;
+    background: linear-gradient(
+        rgba(23, 35, 45, 0.65),
+        rgba(23, 35, 45, 0.65)
+    ),
+    url("https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600");
+
+    background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -215,6 +180,8 @@ header {
 
 .cta-button {
     display: inline-block;
+    background: var(--dorado);
+    color: white;
     padding: 12px 30px;
     border-radius: var(--radius-sm);
     background: var(--color-gold-dark);
@@ -224,7 +191,10 @@ header {
     transition: background var(--transition);
 }
 
-/* PLANOS DESTACADOS Y CATÁLOGO */
+.cta-button:hover {
+    background: var(--dorado-oscuro);
+    transform: translateY(-2px);
+}
 
 .destacados,
 .catalogo {
@@ -237,8 +207,7 @@ header {
 .destacados h2,
 .catalogo h2 {
     margin-bottom: 35px;
-    color: var(--color-navy);
-    font-size: 30px;
+    color: var(--azul);
 }
 
 .destacados-grid {
@@ -249,11 +218,12 @@ header {
 
 .destacado-card {
     padding-bottom: 25px;
-    overflow: hidden;
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--transition);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.destacado-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
 }
 
 .destacado-card img {
@@ -264,7 +234,7 @@ header {
 
 .destacado-card h3 {
     margin: 18px 12px 8px;
-    color: var(--color-navy);
+    color: var(--azul);
 }
 
 .descripcion {
@@ -273,8 +243,7 @@ header {
 }
 
 .precio {
-    margin: 10px 0;
-    color: var(--color-price);
+    color: var(--dorado-oscuro);
     font-size: 20px;
     font-weight: bold;
 }
@@ -284,41 +253,31 @@ header {
 .contacto-card a,
 .cajon-card a {
     display: inline-block;
-    border-radius: var(--radius-sm);
-    background: var(--color-navy);
-    color: #fff;
+    background: var(--azul);
+    color: white;
     text-decoration: none;
     transition: background var(--transition);
 }
 
 .destacado-card a {
     margin-top: 15px;
-    padding: 9px 22px;
+    transition: 0.3s;
 }
 
-.plano-card a {
-    margin-top: 12px;
-    padding: 11px 22px;
-}
-
-.contacto-card a {
-    padding: 10px 18px;
-}
-
-.cajon-card a {
-    margin-top: 10px;
-    padding: 11px 22px;
+.destacado-card a:hover {
+    background: var(--dorado);
 }
 
 /* PRESENTACIÓN DE PLANOS */
 
 .presentacion {
     padding: 55px 20px;
-    background: var(--color-band);
-    text-align: center;
+    background: var(--gris-seccion);
 }
 
 .presentacion h2 {
+    font-size: 30px;
+    color: var(--azul);
     margin-bottom: 10px;
     color: var(--color-navy);
     font-size: 30px;
@@ -349,13 +308,19 @@ header {
 
 .plano-card {
     padding: 20px;
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    scroll-margin-top: calc(var(--header-height) + 24px);
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    scroll-margin-top: 100px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.plano-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.15);
 }
 
 .plano-card h3 {
+    color: var(--azul);
     margin: 15px 0 8px;
     color: var(--color-navy);
     font-size: 21px;
@@ -367,7 +332,7 @@ header {
 }
 
 .plano-card .precio {
-    color: var(--color-price);
+    color: var(--dorado-oscuro);
     font-size: 20px;
     font-weight: bold;
 }
@@ -376,20 +341,35 @@ header {
     width: 100%;
     height: 230px;
     margin-bottom: 12px;
-    border-radius: 7px;
-    background: #f1f1f1;
-    object-fit: contain;
+}
+
+.plano-card a {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.plano-card a:hover {
+    background: var(--dorado);
 }
 
 /* CONTACTO */
 
 .contacto {
+    background: var(--gris-seccion);
     padding: 55px 20px;
     background: var(--color-band);
     text-align: center;
 }
 
 .contacto h2 {
+    color: var(--azul);
+    font-size: 30px;
     margin-bottom: 10px;
     color: var(--color-navy);
     font-size: 30px;
@@ -408,17 +388,19 @@ header {
     margin: 35px auto 0;
 }
 
-.contacto-card {
-    padding: 25px 15px;
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--transition);
+.contacto button {
+    background: var(--azul);
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-.contacto-card h3 {
-    margin-bottom: 12px;
-    color: var(--color-navy);
+.contacto button:hover {
+    background: var(--dorado);
 }
 
 .contacto-card p {
@@ -445,10 +427,67 @@ header {
 /* PIE DE PÁGINA */
 
 footer {
-    padding: 22px;
-    background: var(--color-navy);
-    color: #fff;
+    background: var(--azul-oscuro);
+    color: white;
     text-align: center;
+    padding: 22px;
+    border-top: 4px solid var(--dorado);
+}
+
+/* ADAPTACIÓN A CELULARES */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 12px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 30px;
+    }
+
+    .destacados-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .planos-container {
+        grid-template-columns: 1fr;
+    }
+
+    .presentacion img {
+        height: 250px;
+    }
+
+    .plano-card img {
+        height: 200px;
+    }
+}
+
+@media (max-width: 450px) {
+    .marca {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .hero-content h1 {
+        font-size: 26px;
+    }
+
+    .destacados h2,
+    .catalogo h2,
+    .presentacion h2,
+    .contacto h2 {
+        font-size: 25px;
+    }
 }
 
 /* TRABAJOS REALIZADOS */
@@ -461,8 +500,7 @@ footer {
 
 .trabajos h2 {
     margin-bottom: 10px;
-    color: var(--color-navy);
-    font-size: 30px;
+    color: var(--azul);
 }
 
 .trabajos > p {
@@ -480,10 +518,13 @@ footer {
 
 .trabajo-card {
     overflow: hidden;
-    border-radius: 12px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--transition);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.trabajo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
 }
 
 .trabajo-card img {
@@ -494,7 +535,7 @@ footer {
 
 .trabajo-card h3 {
     margin: 15px 10px 5px;
-    color: var(--color-navy);
+    color: var(--azul);
 }
 
 .trabajo-card p {
@@ -504,23 +545,22 @@ footer {
 
 /* CAJONES DE CASA SIN DIVISIONES */
 
-.cajones {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 25px;
-    background: var(--color-bg);
-    text-align: center;
+.contacto-card {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
-.cajones h2 {
-    margin-bottom: 10px;
-    color: var(--color-navy);
-    font-size: 30px;
+.contacto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.15);
 }
 
-.cajones > p {
-    margin-bottom: 35px;
-    color: var(--color-muted);
+.contacto-card h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
 }
 
 .cajones-container {
@@ -530,19 +570,18 @@ footer {
     gap: 25px;
 }
 
-.cajon-card {
-    padding-bottom: 25px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: var(--color-surface);
-    box-shadow: var(--shadow-card);
-    transition: transform var(--transition);
+.contacto-card a {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.3s;
 }
 
-.cajon-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
+.contacto-card a:hover {
+    background: var(--dorado);
 }
 
 .cajon-card h3 {
@@ -561,7 +600,7 @@ footer {
 
 .promociones {
     padding: 65px 20px;
-    background: linear-gradient(135deg, var(--color-navy), var(--color-navy-dark));
+    background: linear-gradient(135deg, var(--azul), var(--azul-oscuro));
 }
 
 .promociones-contenido {
@@ -598,8 +637,8 @@ footer {
     margin-bottom: 15px;
     padding: 8px 16px;
     border-radius: 20px;
-    background: #f2c46d;
-    color: var(--color-navy);
+    background: var(--dorado);
+    color: var(--azul);
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -607,7 +646,7 @@ footer {
 
 .promocion-texto h2 {
     margin-bottom: 15px;
-    color: var(--color-navy);
+    color: var(--azul);
 }
 
 .promocion-texto p {
@@ -620,51 +659,23 @@ footer {
     display: inline-block;
     padding: 13px 24px;
     border-radius: 6px;
-    background: var(--color-navy);
-    color: #fff;
+    background: var(--azul);
+    color: #ffffff;
+    text-decoration: none;
     font-weight: bold;
     text-decoration: none;
     transition: background var(--transition), transform var(--transition);
 }
 
-/* CONTENIDO DINÁMICO */
-
-.empty-state {
-    grid-column: 1 / -1;
-    padding: 30px 15px;
-    color: var(--color-muted);
-    text-align: center;
+.promocion-boton:hover {
+    background: var(--dorado-oscuro);
+    transform: translateY(-2px);
 }
 
-.model-specs {
-    color: var(--color-muted);
-    font-size: 14px;
-}
-
-.plano-card .plano-extra {
-    margin-top: 12px;
-}
-
-.noscript {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 16px 20px;
-    border: 1px solid #e0c36a;
-    border-radius: var(--radius-md);
-    background: #fff6d8;
-    color: #5c4400;
-    text-align: center;
-}
-
-.noscript a {
-    color: inherit;
-}
-
-/* INTERACCIÓN (solo dispositivos con hover) */
-
-@media (hover: hover) {
-    .nav-links a:hover {
-        color: var(--color-gold-text);
+/* PROMOCIONES EN CELULARES */
+@media (max-width: 700px) {
+    .promociones {
+        padding: 40px 15px;
     }
 
     .destacado-card:hover,
@@ -697,11 +708,11 @@ footer {
 
 /* ADAPTACIÓN A TABLETS Y CELULARES */
 
-/* Menú móvil: hasta 1023px para que la navegación de escritorio no se comprima. */
-@media (max-width: 1023px) {
-    .navbar {
-        padding: 12px 20px;
-    }
+.cajones h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--azul);
+}
 
     html.js .menu-toggle {
         display: inline-flex;
@@ -721,25 +732,29 @@ footer {
         box-shadow: 0 12px 18px rgba(0, 0, 0, 0.12);
     }
 
-    html.js .nav-links.is-open {
-        display: flex;
-    }
+.cajon-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding-bottom: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
 
-    html.js .nav-links a {
-        display: block;
-        padding: 12px 4px;
-        border-bottom: 1px solid var(--color-line);
-    }
+.cajon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
+}
 
     html.js .nav-links li:last-child a {
         border-bottom: 0;
     }
 
-    /* Sin JavaScript, la navegación sigue visible y se acomoda en varias líneas. */
-    html:not(.js) .navbar {
-        flex-direction: column;
-        gap: 12px;
-    }
+.cajon-card h3 {
+    color: var(--azul);
+    font-size: 22px;
+    margin: 18px 10px 8px;
+}
 
     html:not(.js) .nav-links {
         flex-wrap: wrap;
@@ -753,47 +768,122 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
-    .hero-content h1 {
-        font-size: 30px;
-    }
-
-    .destacados-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .planos-container {
-        grid-template-columns: 1fr;
-    }
-
-    .presentacion img {
-        height: 250px;
-    }
-
-    .plano-card img {
-        height: 200px;
-    }
-
-    .contacto-info {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.cajon-card a {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
 }
 
-@media (max-width: 700px) {
-    .promociones {
-        padding: 40px 15px;
-    }
-
-    .promociones-contenido {
-        flex-direction: column;
-        padding: 20px;
-    }
-
-    .promocion-imagen img {
-        height: 230px;
-    }
+.cajon-card a:hover {
+    background: var(--dorado);
 }
 
+/* CAJONES DE CASA SIN DIVISIONES */
+
+.cajones {
+    max-width: 1200px;
+    margin: auto;
+    padding: 60px 25px;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.cajones h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--azul);
+}
+
+.cajones > p {
+    color: #666;
+    margin-bottom: 35px;
+}
+
+.cajones-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 350px));
+    justify-content: center;
+    align-items: start;
+    gap: 30px;
+}
+
+.cajon-card {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+    padding-bottom: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 10px;
+}
+
+.cajon-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(38, 55, 70, 0.16);
+}
+
+.cajon-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+}
+
+.cajon-card h3 {
+    color: var(--azul);
+    font-size: 22px;
+    margin: 18px 10px 8px;
+}
+
+.cajon-card p {
+    color: #666;
+    padding: 0 15px;
+    margin-bottom: 15px;
+}
+
+.cajon-card .precio {
+    color: var(--dorado-oscuro);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.cajon-card a {
+    display: inline-block;
+    background: var(--azul);
+    color: white;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.cajon-card a:hover {
+    background: var(--dorado);
+}
+
+/* CAJONES EN CELULARES */
+
+@media (max-width: 450px) {
+
+    .cajones h2 {
+        font-size: 25px;
+    }
+
+    .cajon-card img {
+        height: 220px;
+    }
+
+}
+
+
+/* CAJONES EN CELULARES */
 @media (max-width: 450px) {
     .marca {
         font-size: 17px;
@@ -853,4 +943,40 @@ footer {
     .whatsapp img:hover {
         transform: none;
     }
+}
+
+/* UBICACIÓN */
+.ubicacion {
+    padding: 50px 20px;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.ubicacion h2 {
+    color: #263746;
+    margin-bottom: 15px;
+}
+
+.ubicacion p {
+    margin-bottom: 25px;
+}
+
+.mapa {
+    max-width: 1000px;
+    margin: 0 auto 25px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.boton-ubicacion {
+    display: inline-block;
+    background: #263746;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.boton-ubicacion:hover {
+    background: #40566a;
 }
